@@ -164,6 +164,7 @@ header h1{text-align:center;text-wrap:balance}
 @media(min-width:801px){#nl li{padding:10px 18px}}
 #res>div:not(.fx){width:100%}
 #nx{text-align:center}#nl{justify-content:center;padding:0}#nl li{text-align:center;min-width:96px}
+#got{margin-top:8px;font-weight:700;color:#dbe5ff}#got:empty{display:none}#sub:disabled{opacity:.7}
 </style>
 <section id="res" hidden>
  <div class="top"><div class="w tw"><div class="seal"><b id="sn"></b><span>滿分 100</span></div><div><p class="lv" id="sl"></p><h2 id="rh" tabindex="-1"></h2><div class="big" id="rr"></div></div><div class="ex"><p id="rs"></p><p id="sw"></p></div><div id="nx"><h3 id="nh"></h3><ul id="nl"></ul></div></div></div>
@@ -176,9 +177,9 @@ header h1{text-align:center;text-wrap:balance}
    </div>
    <label class="ck"><input type="checkbox" id="fs"><span>沒有 LINE ID，請用手機號碼加我</span></label>
    <label class="ck"><input type="checkbox" id="fa"><span>我同意尚益資產用這些資料跟我聯絡</span></label><em id="ea" role="alert"></em>
-   <details class="pi"><summary>資料會怎麼用？</summary><p>由尚益資產管理有限公司蒐集你的姓名、手機、LINE ID 和這次填的答案，只用來聯絡你、討論貸款，在台灣使用。諮詢結束或你要求時就刪除。想查詢、更正或刪除，打 04-23370461。不想留的話，也可以直接在 IG 或 LINE 問我們。<a href="https://shangyiloan.com/privacy" target="_blank" rel="noopener">隱私權政策</a></p></details>
+   <details class="pi"><summary>資料會怎麼用？</summary><p>由尚益資產管理有限公司蒐集你的姓名、手機、LINE ID 和這次填的答案，按「看我的結果」就會傳給我們，存在公司的客戶系統，只用來聯絡你、討論貸款，在台灣使用。你要求刪除，我們就刪除。想查詢、更正或刪除，打 04-23370461。不想留的話，也可以直接在 IG 或 LINE 問我們。<a href="https://shangyiloan.com/privacy" target="_blank" rel="noopener">隱私權政策</a></p></details>
    <button class="btn" id="sub" type="submit">看我的結果</button><button class="btn gh" id="ed3" type="button">回去改答案</button></form>
-  <div id="ty" hidden><fieldset><legend><h2>我們可以協助你甚麼？</h2></legend><div class="wt" id="wt"></div></fieldset>
+  <div id="ty" hidden><fieldset><legend><h2>我們可以協助你甚麼？</h2></legend><p id="got" role="status"></p><div class="wt" id="wt"></div></fieldset>
    <a class="btn" id="cp3" href="https://lin.ee/tSsibHW" target="_blank" rel="noopener">我想諮詢看看</a></div></div></div>
  <div class="w bd">
   <div class="sec"><h2>銀行會看這四件事</h2><div id="gt"></div></div>
@@ -189,13 +190,15 @@ header h1{text-align:center;text-wrap:balance}
  <div class="w"><details><summary>這些數字怎麼算的？</summary><ul id="how"></ul></details></div>
  <div class="fx"><button class="btn gh" id="ed2" type="button">修改答案</button><a class="btn" id="cp2" href="https://lin.ee/tSsibHW" target="_blank" rel="noopener">我想諮詢看看</a></div>
 </section>
-<footer class="w"><p>粗估結果，不是核貸承諾，實際以銀行審核為準。</p><details><summary>使用說明與聯絡方式</summary><p>滿 18 歲、想辦銀行信貸的人可以用。這裡的分數和金額是照你填的粗估，不是核貸承諾，實際額度和利率以銀行審核為準。借之前先想好還不還得起，送件資料也一定要是真的。</p><p>你填的東西我們看不到，除非你自己傳給我們。不管找誰辦貸款，提款卡、存摺、密碼都不要交出去。</p><p>尚益資產提供貸款諮詢服務，不是銀行。電話 <a href="tel:+886423370461">04-23370461</a>，台中市南屯區文山路 36 號。<a href="https://shangyiloan.com" target="_blank" rel="noopener">官方網站</a>　<a href="https://shangyiloan.com/privacy" target="_blank" rel="noopener">隱私權政策</a></p></details></footer>
+<footer class="w"><p>粗估結果，不是核貸承諾，實際以銀行審核為準。</p><details><summary>使用說明與聯絡方式</summary><p>滿 18 歲、想辦銀行信貸的人可以用。這裡的分數和金額是照你填的粗估，不是核貸承諾，實際額度和利率以銀行審核為準。借之前先想好還不還得起，送件資料也一定要是真的。</p><p>按「看我的結果」之前，你填的東西不會傳出去；按下去後，會傳給尚益資產的專員。不管找誰辦貸款，提款卡、存摺、密碼都不要交出去。</p><p>尚益資產提供貸款諮詢服務，不是銀行。電話 <a href="tel:+886423370461">04-23370461</a>，台中市南屯區文山路 36 號。<a href="https://shangyiloan.com" target="_blank" rel="noopener">官方網站</a>　<a href="https://shangyiloan.com/privacy" target="_blank" rel="noopener">隱私權政策</a></p></details></footer>
 </main>
 
 <script>
 {
 /* ===== 可調整的計算參數 ===== */
 const SET={
+ api:"https://asia-east1-shangyiloan-financial.cloudfunctions.net/submitWebLead", // 公司系統「派單小幫手」的收件口
+ srcName:"信貸自評",                          // 派單小幫手「來源」欄顯示的名稱
  legal:22,                                   // 無擔保負債上限倍數
  mult:[[18,22],[15,18],[10,15],[6,10]],      // 條件由好到弱的核貸倍數（保守,樂觀）
  dti:[.6,.7],                                // 每月還款占收入上限（保守,樂觀）
@@ -342,14 +345,31 @@ const copy=async(full,btn)=>{const t=$("tx");t.value=text(full);t.hidden=false;l
  $("ms").textContent=ok?"已複製，加 LINE 好友後長按貼上":"這個瀏覽器擋住複製，請長按下面文字，全選後複製";
  if(btn){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=ok?"已複製，到 LINE 貼上":"請長按文字複製";setTimeout(()=>btn.textContent=o,3500)}
  return ok};
-function paint(){$("res").classList.toggle("gate",!C.ok);$("lf").hidden=!!C.ok;$("ty").hidden=!C.ok;
+function paint(){$("res").classList.toggle("gate",!C.ok);$("lf").hidden=!!C.ok;$("ty").hidden=!C.ok;$("got").textContent={yes:TEST?"測試連線成功，沒有建立名單。":"資料收到了，專員會跟你聯絡。",no:"資料沒傳成功，請按「我想諮詢看看」到 LINE 貼給我們。",demo:"示範頁，資料不會傳出去。"}[C.sent]||"";
  $("fn").value=C.name||"";$("fp").value=C.tel||"";$("fl").value=C.line||"";$("fs").checked=!!C.same;$("fa").checked=!!C.agree;$("fl").disabled=!!C.same}
+/* 送進派單小幫手。網址後面可加 ?from=IG私訊 標明來源；加 ?test=1 只測連線，不會建立名單 */
+let sending=0;
+const QS=new URLSearchParams(location.search),FROM=(QS.get("from")||"").replace(/[<>｜]/g,"").trim().slice(0,20),TEST=QS.has("test"),DEMO=!!window.claude||location.protocol=="file:"&&!window.__api;
+const lead=()=>{const w=A.want/1e4,bad=act().filter(q=>q.tip&&lvl(q)<2).map(q=>q.s);
+ return{name:C.name,phone:C.tel,lineId:C.same?"用手機號碼加":C.line,wantLine:"是",time:"都可以",
+ amount:w<10?"10萬以下":w<=30?"10–30萬":w<=50?"30–50萬":w<=100?"50–100萬":"100萬以上",
+ utm_source:"loan_check",utm_medium:FROM||QS.get("utm_medium")||"",
+ utm_campaign:[SET.srcName+(FROM?"・"+FROM:""),$("sn").textContent+"分",$("rr").textContent,bad.length?"卡："+bad.join("、"):"條件不錯"].join("｜").slice(0,100),
+ utm_content:QS.get("utm_campaign")||"",fbclid:QS.get("fbclid")||"",
+ page:(location.host+location.pathname+"｜"+act().map(q=>q.s+"："+txt(q)).join("、")).slice(0,300),website:TEST?"test":""}};
+async function sendLead(){if(DEMO)return"demo";const b=JSON.stringify(lead());
+ for(let i=0;i<2;i++){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  try{const x=await fetch(SET.api,{method:"POST",headers:{"Content-Type":"application/json"},body:b,signal:c.signal});if(x.ok)return"yes";if(x.status<500)return"no"}catch{}finally{clearTimeout(t)}}
+ return"no"}
 const tel=v=>{let d=v.normalize("NFKC").replace(/[^\d+]/g,"").replace(/^\+?886/,"0").replace(/^00/,"0");return d};
 $("lf").addEventListener("input",()=>{C.name=$("fn").value;C.tel=$("fp").value;C.line=$("fl").value;C.same=$("fs").checked;C.agree=$("fa").checked;$("fl").disabled=C.same;save()});
 $("lf").addEventListener("submit",async e=>{e.preventDefault();const n=$("fn").value.trim(),p=tel($("fp").value),l=$("fl").value.normalize("NFKC").trim(),same=$("fs").checked;
  const E=[["fn","en",n?"":"請填姓名"],["fp","ep",/^09\d{8}$/.test(p)?"":"手機要 09 開頭，共 10 碼"],["fl","el",same||/^@?[\w.\-]{4,30}$/.test(l)?"":"請填 LINE ID，或勾下面用手機號碼加"],["fa","ea",$("fa").checked?"":"要先勾同意，我們才能聯絡你"]];
  E.forEach(x=>{$(x[1]).textContent=x[2];$(x[0]).setAttribute("aria-invalid",!!x[2])});const b=E.find(x=>x[2]);if(b){$(b[0]).focus();return}
- Object.assign(C,{name:n,tel:p,line:same?"":l,same,agree:true,ok:true});save();paint();scrollTo({top:0});$("rh").focus({preventScroll:true})});
+ if(sending)return;sending=1;const bt=$("sub");bt.disabled=true;bt.textContent="傳送中…";
+ Object.assign(C,{name:n,tel:p,line:same?"":l,same,agree:true});
+ C.sent=await sendLead();C.ok=true;sending=0;bt.disabled=false;bt.textContent="看我的結果";
+ save();paint();scrollTo({top:0});$("rh").focus({preventScroll:true})});
 $("wt").addEventListener("change",e=>{C.want=e.target.value;save()});$("ed3").onclick=()=>{edit("inc");list(true)};
 $("ln").addEventListener("click",()=>{copy(true)});$("cp3").onclick=()=>copy(true,$("cp3"));
 $("cp2").onclick=()=>copy(true,$("cp2"));
